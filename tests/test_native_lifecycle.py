@@ -41,6 +41,16 @@ class NativeLifecycleTests(unittest.TestCase):
             self.assertEqual(result, 0)
             self.assertEqual(vad.process(frame), (probability.value, flag.value))
 
+    def test_processing_failure_raises(self):
+        vad = TenVad()
+        frame = np.full(256, 1000, dtype=np.int16)
+        vad.process(frame)
+        # ten_vad_process() fails on a destroyed (NULL) handle.
+        library = vad.vad_library
+        self.assertEqual(library.ten_vad_destroy(ctypes.pointer(vad.vad_handler)), 0)
+        with self.assertRaises(RuntimeError):
+            vad.process(frame)
+
     def test_destructor_releases_native_handle(self):
         vad = TenVad()
         library = vad.vad_library
