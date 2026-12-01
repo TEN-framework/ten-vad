@@ -258,7 +258,7 @@ The project supports five major platforms with dynamic library linking.
   <tr>
     <th align="center"> Linux </th>
     <td align="center"> libten_vad.so </td>
-    <td align="center"> x64 </td>
+    <td align="center"> x64, arm64 </td>
     <td align="center"> Python, C, Java, Go </td>
     <td rowspan="6">ten_vad.h <br> ten_vad.py <br> ten_vad.js <br> TenVad.java</td>
     <td> Linux ARM64 Python wheels can be <a href="#linux-arm64-wheel">built from source</a>. </td>
