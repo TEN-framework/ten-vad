@@ -128,13 +128,16 @@ class TenVad:
     
     def process(self, audio_data: np.ndarray):
         input_pointer = self.get_input_data(audio_data)
-        self.vad_library.ten_vad_process(
+        result = self.vad_library.ten_vad_process(
             self.vad_handler,
             input_pointer,
             c_size_t(self.hop_size),
             POINTER(c_float)(self.out_probability),
             POINTER(c_int32)(self.out_flags),
         )
+        # On failure the outputs still hold the previous frame's values.
+        if result != 0:
+            raise RuntimeError("[TEN VAD]: process failure!")
         return self.out_probability.value, self.out_flags.value
 
 

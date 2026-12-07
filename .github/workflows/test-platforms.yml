@@ -53,6 +53,12 @@ jobs:
         pip install -r requirements.txt
         pip install -r examples/requirements.txt
     
+    - name: Run Python regression tests
+      run: |
+        python -m unittest discover -s tests -v
+        python -O -m unittest discover -s tests -v
+        python -OO -m unittest discover -s tests -v
+    
     - name: Test git clone scenario
       run: |
         cd examples
