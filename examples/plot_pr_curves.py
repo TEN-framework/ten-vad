@@ -10,9 +10,7 @@ import scipy.io.wavfile as Wavfile
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix
 
-os.system('git clone https://github.com/snakers4/silero-vad.git && cd silero-vad && git checkout bbf22a00640614309d60aba5467189b48c7c6ecc && cd ..')  # Clone the silero-vad repo, using Silero V5
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "./silero-vad/src")))
-from silero_vad.utils_vad import VADIterator, init_jit_model
+from silero_checkout import prepare_silero
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../include")))
 from ten_vad import TenVad
@@ -82,6 +80,8 @@ def get_precision_recall(VAD_result, label, threshold):
     return precision, recall, FPR, FNR
 
 def silero_vad_inference_single_file(wav_path):
+    from silero_vad.utils_vad import VADIterator, init_jit_model
+
     current_directory = os.path.dirname(os.path.abspath(__file__))
     model = init_jit_model(f'{current_directory}/silero-vad/src/silero_vad/data/silero_vad.jit')
     vad_iterator = VADIterator(model)
@@ -114,6 +114,9 @@ def ten_vad_process_wav(ten_vad_instance, wav_path, hop_size=256):
 if __name__ == "__main__":
     # Get the directory of the script
     script_dir = os.path.dirname(os.path.abspath(__file__))
+
+    silero_dir = prepare_silero(os.path.join(script_dir, "silero-vad"))
+    sys.path.insert(0, os.path.join(silero_dir, "src"))
 
     # TEN-VAD-TestSet dir
     test_dir = f"{script_dir}/../testset"
